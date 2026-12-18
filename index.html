@@ -374,6 +374,7 @@
                         <a href="#" onclick="navigateTo('landing')" class="nav-link px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-medical-700 hover:bg-medical-50 transition-all">الرئيسية</a>
                         <a href="#" onclick="navigateTo('ivf-center')" class="nav-link px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-medical-700 hover:bg-medical-50 transition-all">مركز IVF</a>
                         <a href="#" onclick="navigateTo('knowledge')" class="nav-link px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-medical-700 hover:bg-medical-50 transition-all">مركز المعرفة</a>
+                        <a href="#ovulation-calculator" onclick="goOvulation();return false;" class="nav-link px-4 py-2 rounded-lg text-sm font-bold text-rose-600 hover:text-rose-700 hover:bg-rose-50 transition-all">🌸 حاسبة التبويض</a>
                         <a href="#" onclick="navigateTo('booking')" class="nav-link px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-medical-700 hover:bg-medical-50 transition-all">حجز موعد</a>
                         <a href="#" onclick="navigateTo('dashboard')" class="nav-link px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-medical-700 hover:bg-medical-50 transition-all">بوابة المريض</a>
                     </div>
@@ -622,6 +623,411 @@
                         </div>
                     </div>
                 </div>
+            </section>
+
+
+            <!-- Ovulation Calculator Lead Section -->
+            <section id="ovulation-calculator" class="ovu-section">
+            <style>
+            #ovulation-calculator{scroll-margin-top:90px;background:linear-gradient(180deg,#FDF2F7 0%,#F4F8FB 100%);padding:64px 0 72px;font-family:'Cairo',Tahoma,sans-serif;color:#22303c;line-height:1.8}
+            #ovulation-calculator .ovu-wrap{max-width:860px;margin:0 auto;padding:0 16px}
+            #ovulation-calculator .ovu-head{display:flex;gap:18px;align-items:center;justify-content:center;text-align:center;flex-direction:column}
+            #ovulation-calculator .ovu-head img{width:104px;height:104px;object-fit:cover;border-radius:22px;border:3px solid #C9A96E;box-shadow:0 14px 34px rgba(11,53,89,.25)}
+            #ovulation-calculator .ovu-kicker{color:#B02A58;font-weight:800;font-size:14px}
+            #ovulation-calculator h2{font-size:38px;font-weight:900;color:#0B3559;line-height:1.35;margin:2px 0 6px}
+            #ovulation-calculator .ovu-intro{color:#5b6b7a;font-size:16.5px;max-width:600px;margin:0 auto}
+            #ovulation-calculator .ovu-chips{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+            #ovulation-calculator .ovu-chips span{background:#fff;border:1px solid #F7A8C4;color:#B02A58;border-radius:999px;padding:3px 14px;font-size:13.5px;font-weight:700}
+            #ovulation-calculator .ovu-card{background:#fff;border:1px solid #DCE6EE;border-radius:22px;box-shadow:0 12px 34px rgba(11,53,89,.09);padding:24px;margin-top:28px;text-align:right}
+            #ovulation-calculator .ovu-card h3{font-size:21px;font-weight:900;color:#0B3559;margin:0 0 4px}
+            #ovulation-calculator .ovu-sub{color:#5b6b7a;font-size:14.5px;margin:0 0 8px}
+            #ovulation-calculator label.ovu-fl{display:block;font-weight:800;color:#0B3559;margin:16px 0 7px;font-size:15.5px}
+            #ovulation-calculator input[type=date]{width:100%;font-family:inherit;font-size:17px;font-weight:700;color:#22303c;padding:13px 14px;border:2px solid #DCE6EE;border-radius:14px;background:#FBFDFE}
+            #ovulation-calculator input[type=date]:focus{outline:none;border-color:#0F4C81}
+            #ovulation-calculator .ovu-quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+            #ovulation-calculator .ovu-quick button{font-family:inherit;font-weight:700;font-size:13.5px;background:#FCE4EE;color:#B02A58;border:1px solid #F7A8C4;border-radius:999px;padding:5px 14px;cursor:pointer}
+            #ovulation-calculator .ovu-quick button:hover{background:#F7A8C4;color:#fff}
+            #ovulation-calculator .ovu-stepper{display:flex;align-items:center;gap:12px}
+            #ovulation-calculator .ovu-stepper button{width:46px;height:46px;border-radius:14px;border:2px solid #DCE6EE;background:#FBFDFE;font-size:22px;font-weight:900;color:#0F4C81;cursor:pointer;font-family:inherit;line-height:1}
+            #ovulation-calculator .ovu-stepper button:hover{border-color:#0F4C81}
+            #ovulation-calculator .ovu-val{flex:1;text-align:center;font-size:21px;font-weight:900;color:#0B3559;background:#F4F8FB;border:2px solid #DCE6EE;border-radius:14px;padding:8px 0}
+            #ovulation-calculator .ovu-val small{display:block;font-size:12px;color:#5b6b7a;font-weight:700}
+            #ovulation-calculator .ovu-two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+            @media(max-width:620px){#ovulation-calculator .ovu-two{grid-template-columns:1fr}#ovulation-calculator h2{font-size:31px}}
+            #ovulation-calculator .ovu-err{display:none;background:#FDF0F0;border:1.5px solid #E3A6A6;color:#A02C2C;border-radius:12px;padding:10px 14px;font-weight:700;margin-top:16px;font-size:14.5px}
+            #ovulation-calculator .ovu-note{background:#FFF7E6;border-inline-start:4px solid #C9A96E;border-radius:10px;padding:10px 14px;margin-top:16px;font-size:14.5px;color:#6b5a34}
+            #ovulation-calculator #ovu-results{display:none;margin-top:26px}
+            #ovulation-calculator .ovu-status{background:linear-gradient(135deg,#FFF1F6,#FCE4EE);border:1.5px solid #F7A8C4;border-radius:18px;padding:16px 20px;font-size:16.5px;font-weight:700;color:#8E2150;text-align:center}
+            #ovulation-calculator .ovu-hero{margin-top:18px;background:linear-gradient(150deg,#0B3559,#0F4C81);color:#fff;border-radius:22px;padding:26px 22px;text-align:center;box-shadow:0 16px 38px rgba(11,53,89,.28);position:relative;overflow:hidden}
+            #ovulation-calculator .ovu-hero .t{color:#C9A96E;font-weight:800;font-size:15px}
+            #ovulation-calculator .ovu-hero .d{font-size:31px;font-weight:900;line-height:1.45;margin:4px 0}
+            #ovulation-calculator .ovu-hero .c{display:inline-block;background:#C9A96E;color:#0B3559;font-weight:900;border-radius:999px;padding:3px 18px;font-size:15px;margin-top:6px}
+            #ovulation-calculator .ovu-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+            @media(max-width:620px){#ovulation-calculator .ovu-grid{grid-template-columns:1fr}}
+            #ovulation-calculator .ovu-rc{background:#fff;border:1px solid #DCE6EE;border-radius:18px;padding:16px 18px;box-shadow:0 8px 22px rgba(11,53,89,.06)}
+            #ovulation-calculator .ovu-rc .t{font-weight:800;color:#5b6b7a;font-size:13.5px}
+            #ovulation-calculator .ovu-rc .v{font-size:18.5px;font-weight:900;color:#0B3559;line-height:1.6}
+            #ovulation-calculator .ovu-rc .s{font-size:13.5px;color:#5b6b7a}
+            #ovulation-calculator .ovu-rc.hot{border-color:#F7A8C4;background:#FFF7FA}
+            #ovulation-calculator .ovu-rc.hot .v{color:#B02A58}
+            #ovulation-calculator .ovu-sec{margin-top:30px}
+            #ovulation-calculator .ovu-sec>h3{font-size:22px;font-weight:900;color:#0B3559;margin:0 0 12px}
+            #ovulation-calculator .ovu-cal-wrap{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+            @media(max-width:700px){#ovulation-calculator .ovu-cal-wrap{grid-template-columns:1fr}}
+            #ovulation-calculator .ovu-cal{background:#fff;border:1px solid #DCE6EE;border-radius:18px;padding:16px;box-shadow:0 8px 22px rgba(11,53,89,.06)}
+            #ovulation-calculator .ovu-cal h4{text-align:center;font-size:17px;font-weight:900;color:#0B3559;margin:0 0 10px}
+            #ovulation-calculator .ovu-cal table{width:100%;border-collapse:collapse;text-align:center}
+            #ovulation-calculator .ovu-cal th{font-size:12px;color:#5b6b7a;font-weight:800;padding:4px 0}
+            #ovulation-calculator .ovu-cal td{padding:2px}
+            #ovulation-calculator .ovu-day{display:flex;align-items:center;justify-content:center;width:38px;height:38px;margin:0 auto;border-radius:50%;font-weight:700;font-size:14.5px;color:#22303c}
+            #ovulation-calculator .d-period{background:#F8BBD0;color:#8E2150}
+            #ovulation-calculator .d-fertile{background:#FCE4EE;color:#B02A58}
+            #ovulation-calculator .d-peak{background:#F7A8C4;color:#7A1740}
+            #ovulation-calculator .d-ovu{background:linear-gradient(145deg,#C9A96E,#e3c98f);color:#0B3559;font-weight:900;box-shadow:0 4px 12px rgba(201,169,110,.55)}
+            #ovulation-calculator .d-today{outline:2.5px solid #0F4C81;outline-offset:1.5px}
+            #ovulation-calculator .ovu-legend{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:14px;font-size:13.5px;font-weight:700;color:#5b6b7a}
+            #ovulation-calculator .ovu-legend i{display:inline-block;width:15px;height:15px;border-radius:50%;vertical-align:-2px;margin-inline-end:5px}
+            #ovulation-calculator table.ovu-next{width:100%;border-collapse:collapse;background:#fff;border:1px solid #DCE6EE;border-radius:18px;overflow:hidden;box-shadow:0 8px 22px rgba(11,53,89,.06)}
+            #ovulation-calculator table.ovu-next th{background:#0F4C81;color:#fff;font-weight:800;font-size:14px;padding:10px 8px}
+            #ovulation-calculator table.ovu-next td{padding:11px 8px;text-align:center;border-top:1px solid #DCE6EE;font-weight:700;font-size:14.5px}
+            #ovulation-calculator table.ovu-next tr:nth-child(even) td{background:#F4F8FB}
+            #ovulation-calculator .ovu-cta{margin-top:26px;background:linear-gradient(150deg,#0d3a63,#0B3559);color:#fff;border-radius:22px;padding:26px 22px;text-align:center;box-shadow:0 16px 38px rgba(11,53,89,.3)}
+            #ovulation-calculator .ovu-cta h3{font-size:22px;font-weight:900;margin:0;color:#fff}
+            #ovulation-calculator .ovu-cta p{color:#DCE9F5;font-size:15px;margin:6px auto 16px;max-width:520px}
+            #ovulation-calculator .ovu-btn{display:inline-flex;align-items:center;gap:9px;font-family:inherit;font-weight:900;font-size:16.5px;border-radius:999px;padding:13px 28px;border:none;cursor:pointer;text-decoration:none;transition:transform .15s}
+            #ovulation-calculator .ovu-btn:hover{transform:translateY(-2px)}
+            #ovulation-calculator .ovu-btn-wa{background:#25D366;color:#fff;box-shadow:0 10px 26px rgba(37,211,102,.4)}
+            #ovulation-calculator .ovu-btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(201,169,110,.8)}
+            #ovulation-calculator .ovu-btn-row{display:flex;flex-wrap:wrap;gap:11px;justify-content:center}
+            #ovulation-calculator details{background:#fff;border:1px solid #DCE6EE;border-radius:16px;padding:6px 18px;margin-bottom:11px;box-shadow:0 6px 18px rgba(11,53,89,.05);text-align:right}
+            #ovulation-calculator summary{font-weight:900;color:#0B3559;font-size:16px;cursor:pointer;padding:11px 0;list-style:none}
+            #ovulation-calculator summary::-webkit-details-marker{display:none}
+            #ovulation-calculator details .ovu-body{padding:0 0 14px;color:#3c4a57;font-size:15px}
+            #ovulation-calculator details ul{padding-inline-start:20px}
+            #ovulation-calculator .ovu-disc{font-size:12.5px;color:#93a9bd;max-width:680px;margin:22px auto 0;line-height:1.9;text-align:center}
+            </style>
+            <div class="ovu-wrap">
+              <div class="ovu-head">
+                <img src="data:image/jpeg;base64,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" alt="د. خالد الحنطور — استشاري النساء والتوليد وتأخر الإنجاب">
+                <div>
+                  <div class="ovu-kicker">مركز نسل للحقن المجهري — د. خالد الحنطور</div>
+                  <h2>🌸 حاسبة التبويض</h2>
+                  <p class="ovu-intro">اعرفي يوم تبويضك المتوقع، ونافذة خصوبتك، وأيام الذروة اللي فرص الحمل فيها أعلى — في ثوانٍ، ومن غير تسجيل.</p>
+                  <div class="ovu-chips"><span>✅ مجانية بالكامل</span><span>⚡ نتيجة فورية</span><span>📅 تقويم خصوبة ملون</span><span>🔒 بياناتك على موبايلك بس</span></div>
+                </div>
+              </div>
+
+              <div class="ovu-card">
+                <h3>احسبي أيام التبويض</h3>
+                <p class="ovu-sub">دخّلي بيانات دورتك، والحاسبة هتحسب لك كل حاجة فورًا.</p>
+                <label class="ovu-fl" for="ovu-lmp">📅 أول يوم في آخر دورة شهرية</label>
+                <input type="date" id="ovu-lmp">
+                <div class="ovu-quick">
+                  <button type="button" data-days="0">بدأت النهاردة</button>
+                  <button type="button" data-days="7">من أسبوع</button>
+                  <button type="button" data-days="14">من أسبوعين</button>
+                  <button type="button" data-days="21">من 3 أسابيع</button>
+                </div>
+                <div class="ovu-two">
+                  <div>
+                    <label class="ovu-fl">🔄 طول الدورة المعتاد</label>
+                    <div class="ovu-stepper">
+                      <button type="button" id="ovu-cycle-minus" aria-label="إنقاص طول الدورة">−</button>
+                      <div class="ovu-val"><span id="ovu-cycle-val">28</span> يوم<small>من أول يوم دورة لأول يوم اللي بعدها</small></div>
+                      <button type="button" id="ovu-cycle-plus" aria-label="زيادة طول الدورة">+</button>
+                    </div>
+                  </div>
+                  <div>
+                    <label class="ovu-fl">🩸 مدة نزول الدم</label>
+                    <div class="ovu-stepper">
+                      <button type="button" id="ovu-period-minus" aria-label="إنقاص مدة الدم">−</button>
+                      <div class="ovu-val"><span id="ovu-period-val">5</span> أيام<small>عدد أيام الدورة نفسها</small></div>
+                      <button type="button" id="ovu-period-plus" aria-label="زيادة مدة الدم">+</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="ovu-err" id="ovu-err"></div>
+                <div class="ovu-note" id="ovu-irreg" style="display:none">💡 <b>ملحوظة:</b> طول دورتك خارج النطاق المعتاد (21–35 يوم). الحاسبة هتديك تقدير تقريبي، لكن لو دورتك غير منتظمة أو أطول من 35 يوم باستمرار، الأفضل تراجعي طبيبك عشان نحدد التبويض بدقة بالمتابعة والسونار.</div>
+              </div>
+
+              <div id="ovu-results">
+                <div class="ovu-status" id="ovu-status"></div>
+                <div class="ovu-hero">
+                  <div class="t">🌸 يوم التبويض المتوقع</div>
+                  <div class="d" id="ovu-date">—</div>
+                  <span class="c" id="ovu-count">—</span>
+                </div>
+                <div class="ovu-grid">
+                  <div class="ovu-rc hot"><div class="t">💗 نافذة الخصوبة</div><div class="v" id="ovu-fertile">—</div><div class="s">الأيام اللي العلاقة الزوجية فيها ممكن تؤدي لحمل</div></div>
+                  <div class="ovu-rc hot"><div class="t">🔥 أيام الذروة — أعلى فرصة</div><div class="v" id="ovu-peak">—</div><div class="s">اليومان اللي قبل التبويض ويوم التبويض نفسه</div></div>
+                  <div class="ovu-rc"><div class="t">🩸 موعد الدورة القادمة</div><div class="v" id="ovu-next-period">—</div><div class="s">لو ما حصلش حمل في الدورة دي</div></div>
+                  <div class="ovu-rc"><div class="t">🧪 أدق موعد لاختبار الحمل</div><div class="v" id="ovu-test">—</div><div class="s">من أول يوم تأخير للدورة، بعينة بول الصباح</div></div>
+                  <div class="ovu-rc"><div class="t">👶 موعد الولادة المتوقع</div><div class="v" id="ovu-edd">—</div><div class="s">لو حصل حمل في الدورة دي بإذن الله</div></div>
+                  <div class="ovu-rc"><div class="t">📍 إنتِ فين من دورتك دلوقتي؟</div><div class="v" id="ovu-cycle-day">—</div><div class="s" id="ovu-phase">—</div></div>
+                </div>
+
+                <div class="ovu-sec">
+                  <h3>📅 تقويم الخصوبة</h3>
+                  <div class="ovu-cal-wrap" id="ovu-cal-wrap"></div>
+                  <div class="ovu-legend">
+                    <span><i style="background:#F8BBD0"></i>أيام الدورة</span>
+                    <span><i style="background:#FCE4EE;border:1px solid #F7A8C4"></i>نافذة الخصوبة</span>
+                    <span><i style="background:#F7A8C4"></i>أيام الذروة</span>
+                    <span><i style="background:linear-gradient(145deg,#C9A96E,#e3c98f)"></i>يوم التبويض 🌸</span>
+                    <span><i style="background:#fff;border:2.5px solid #0F4C81"></i>النهاردة</span>
+                  </div>
+                </div>
+
+                <div class="ovu-sec">
+                  <h3>🔮 الدورات الجاية</h3>
+                  <table class="ovu-next">
+                    <thead><tr><th>بداية الدورة</th><th>نافذة الخصوبة</th><th>يوم التبويض 🌸</th></tr></thead>
+                    <tbody id="ovu-next-cycles"></tbody>
+                  </table>
+                </div>
+
+                <div class="ovu-cta">
+                  <h3>💬 ابعتِي نتيجتك لد. خالد على واتساب</h3>
+                  <p>دوسي الزر، وهتتبعت رسالة جاهزة فيها بيانات دورتك ونتيجتك — وهنرد عليكِ بخطة المتابعة المناسبة لحالتك، سواء متابعة تبويض أو تنشيط أو تقييم شامل.</p>
+                  <div class="ovu-btn-row">
+                    <a class="ovu-btn ovu-btn-wa" id="ovu-wa-result" href="#" target="_blank" rel="noopener">💬 ابعتِي النتيجة واتساب</a>
+                    <a class="ovu-btn ovu-btn-ghost" id="ovu-share" href="#" target="_blank" rel="noopener">↗ شاركي الحاسبة</a>
+                    <button class="ovu-btn ovu-btn-ghost" id="ovu-copy" type="button">🔗 انسخي الرابط</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ovu-sec">
+                <h3>📚 اعرفي أكتر عن التبويض</h3>
+                <details open>
+                  <summary>إزاي الحاسبة بتحسب أيام التبويض؟</summary>
+                  <div class="ovu-body">
+                    <p>التبويض بيحصل عادة قبل الدورة الجاية بحوالي 14 يوم (دي اسمها المرحلة الأصفرية، وهي ثابتة نسبيًا عند أغلب السيدات). فالحاسبة بتطرح 14 يوم من طول دورتك عشان تحدد يوم التبويض المتوقع.</p>
+                    <p>ونافذة الخصوبة بتبدأ قبل التبويض بـ5 أيام، لأن الحيوان المنوي ممكن يعيش داخل الجهاز التناسلي لحد 5 أيام، والبويضة نفسها بتعيش من 12 لـ24 ساعة بعد خروجها. أعلى فرصة للحمل بتكون في اليومين اللي قبل التبويض ويوم التبويض نفسه.</p>
+                    <p><b>مهم:</b> دي تقديرات مبنية على انتظام الدورة، ومش بديل عن متابعة التبويض بالسونار لو الحمل متأخر أو الدورة غير منتظمة.</p>
+                  </div>
+                </details>
+                <details>
+                  <summary>علامات بتقول إن التبويض قرب أو حصل</summary>
+                  <div class="ovu-body">
+                    <ul>
+                      <li><b>إفرازات شفافة مطاطية</b> شبه بياض البيض — دي أهم علامة، وبتظهر قبل التبويض بيوم أو اتنين.</li>
+                      <li><b>ألم خفيف</b> أو وخز في جنب واحد أسفل البطن (ألم التبويض).</li>
+                      <li><b>ارتفاع بسيط في حرارة الجسم</b> الأساسية (حوالي 0.3–0.5 درجة) بعد التبويض.</li>
+                      <li><b>زيادة الرغبة</b> وحساسية الثدي عند بعض السيدات.</li>
+                      <li>اختبارات التبويض المنزلية (LH) بتدي إشارة قبل التبويض بـ24–36 ساعة.</li>
+                    </ul>
+                  </div>
+                </details>
+                <details>
+                  <summary>إزاي تزودي فرص الحمل في أيام الخصوبة؟</summary>
+                  <div class="ovu-body">
+                    <ul>
+                      <li>العلاقة الزوجية كل يومين خلال نافذة الخصوبة، وخصوصًا أيام الذروة.</li>
+                      <li>حمض الفوليك 400–800 ميكروجرام يوميًا من قبل الحمل.</li>
+                      <li>وزن صحي، ونوم كافي، وتقليل التوتر والكافيين.</li>
+                      <li>بلاش غسول مهبلي أو مزلقات غير مخصصة، لأنها ممكن تضعف حركة الحيوانات المنوية.</li>
+                      <li>لو بتدخني أو الزوج بيدخن، الإقلاع بيفرق جدًا في الخصوبة.</li>
+                    </ul>
+                  </div>
+                </details>
+                <details>
+                  <summary>إمتى تراجعي الطبيب؟</summary>
+                  <div class="ovu-body">
+                    <ul>
+                      <li>عدى <b>12 شهر</b> من المحاولة المنتظمة من غير حمل (أو <b>6 شهور</b> لو سنك 35 سنة أو أكتر).</li>
+                      <li>دورتك غير منتظمة، أو أطول من 35 يوم، أو أقصر من 21 يوم، أو بتغيب شهور.</li>
+                      <li>عندك تكيسات مبايض، أو ألم شديد مع الدورة، أو نزيف غير معتاد.</li>
+                      <li>حصل إجهاض متكرر قبل كده.</li>
+                    </ul>
+                    <p>في الحالات دي متابعة التبويض بالسونار والتحاليل بتحدد السبب والخطة بدقة — وده اللي بنعمله في مركز نسل.</p>
+                  </div>
+                </details>
+              </div>
+
+              <p class="ovu-disc">حاسبة التبويض أداة تعليمية لتقدير أيام الخصوبة بناءً على انتظام الدورة، ونتائجها تقريبية ولا تُستخدم كوسيلة لمنع الحمل، ولا تغني عن الاستشارة الطبية ومتابعة التبويض بالسونار عند الحاجة. مركز نسل للحقن المجهري — فرع المنصورة: بجوار بنك الإسكندرية • فرع شربين.</p>
+            </div>
+            <script>
+            // === OVU PURE LOGIC START ===
+            function ovuAddDays(d,n){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()+n);return x;}
+            function ovuDiffDays(a,b){var x=new Date(a.getFullYear(),a.getMonth(),a.getDate());var y=new Date(b.getFullYear(),b.getMonth(),b.getDate());return Math.round((x-y)/86400000);}
+            function ovuComputeCycle(lmp,cycleLen,periodLen){
+              var ovulation=ovuAddDays(lmp,(cycleLen-14)-1);
+              return {lmp:lmp,periodEnd:ovuAddDays(lmp,periodLen-1),ovulation:ovulation,
+                fertileStart:ovuAddDays(ovulation,-5),fertileEnd:ovuAddDays(ovulation,1),
+                peakStart:ovuAddDays(ovulation,-2),peakEnd:ovulation,
+                nextPeriod:ovuAddDays(lmp,cycleLen),testDate:ovuAddDays(lmp,cycleLen),
+                edd:ovuAddDays(lmp,280+(cycleLen-28))};
+            }
+            function ovuCurrentCycleInfo(lmp,cycleLen,periodLen,today){
+              var elapsed=ovuDiffDays(today,lmp);
+              if(elapsed<0)return null;
+              var k=Math.floor(elapsed/cycleLen);
+              var start=ovuAddDays(lmp,k*cycleLen);
+              var c=ovuComputeCycle(start,cycleLen,periodLen);
+              var cycleDay=ovuDiffDays(today,start)+1;
+              var phase;
+              if(ovuDiffDays(today,c.ovulation)===0)phase='ovu';
+              else if(today>=c.peakStart&&today<=c.peakEnd)phase='peak';
+              else if(today>=c.fertileStart&&today<=c.fertileEnd)phase='fertile';
+              else if(today<=c.periodEnd)phase='period';
+              else if(today<c.fertileStart)phase='before';
+              else phase='after';
+              return {index:k,start:start,cycle:c,cycleDay:cycleDay,phase:phase};
+            }
+            // === OVU PURE LOGIC END ===
+            function goOvulation(){
+              if(typeof navigateTo==='function')navigateTo('landing');
+              setTimeout(function(){
+                var el=document.getElementById('ovulation-calculator');
+                if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+                try{history.replaceState(null,'','#ovulation-calculator');}catch(e){}
+              },90);
+            }
+            (function(){
+            var MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+            var DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+            var WA='201010993093';
+            var PAGE_URL='https://kaled2025.github.io/ivf-worldcare/#ovulation-calculator';
+            var state={cycle:28,period:5};
+            function fmt(d){return DAYS[d.getDay()]+' '+d.getDate()+' '+MONTHS[d.getMonth()]+' '+d.getFullYear();}
+            function fmtShort(d){return d.getDate()+' '+MONTHS[d.getMonth()];}
+            function fmtRange(a,b){
+              if(a.getMonth()===b.getMonth()&&a.getFullYear()===b.getFullYear())
+                return 'من '+a.getDate()+' إلى '+b.getDate()+' '+MONTHS[a.getMonth()];
+              return 'من '+fmtShort(a)+' إلى '+fmtShort(b);
+            }
+            function key(d){return d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate();}
+            function today0(){var t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate());}
+            function isoLocal(d){var m=('0'+(d.getMonth()+1)).slice(-2),da=('0'+d.getDate()).slice(-2);return d.getFullYear()+'-'+m+'-'+da;}
+            var lmpInput=document.getElementById('ovu-lmp');
+            if(!lmpInput)return;
+            lmpInput.max=isoLocal(today0());
+            function setCycle(v){state.cycle=Math.max(21,Math.min(45,v));document.getElementById('ovu-cycle-val').textContent=state.cycle;update();}
+            function setPeriod(v){state.period=Math.max(2,Math.min(10,v));document.getElementById('ovu-period-val').textContent=state.period;update();}
+            document.getElementById('ovu-cycle-minus').onclick=function(){setCycle(state.cycle-1);};
+            document.getElementById('ovu-cycle-plus').onclick=function(){setCycle(state.cycle+1);};
+            document.getElementById('ovu-period-minus').onclick=function(){setPeriod(state.period-1);};
+            document.getElementById('ovu-period-plus').onclick=function(){setPeriod(state.period+1);};
+            lmpInput.addEventListener('change',update);
+            lmpInput.addEventListener('input',update);
+            Array.prototype.forEach.call(document.querySelectorAll('#ovulation-calculator .ovu-quick button'),function(b){
+              b.onclick=function(){
+                var d=ovuAddDays(today0(),-parseInt(b.getAttribute('data-days'),10));
+                lmpInput.value=isoLocal(d);update(true);
+              };
+            });
+            function buildCalendar(year,month,marks,today){
+              var first=new Date(year,month,1);
+              var startOffset=(first.getDay()+1)%7;
+              var daysInMonth=new Date(year,month+1,0).getDate();
+              var html='<div class="ovu-cal"><h4>'+MONTHS[month]+' '+year+'</h4><table><tr><th>السبت</th><th>الأحد</th><th>الاثنين</th><th>الثلاثاء</th><th>الأربعاء</th><th>الخميس</th><th>الجمعة</th></tr><tr>';
+              var col=0;
+              for(var i=0;i<startOffset;i++){html+='<td></td>';col++;}
+              for(var d=1;d<=daysInMonth;d++){
+                var date=new Date(year,month,d);
+                var cls=marks[key(date)]||'';
+                if(ovuDiffDays(date,today)===0)cls+=' d-today';
+                html+='<td><span class="ovu-day '+cls+'">'+d+'</span></td>';
+                col++;
+                if(col===7&&d<daysInMonth){html+='</tr><tr>';col=0;}
+              }
+              while(col>0&&col<7){html+='<td></td>';col++;}
+              html+='</tr></table></div>';
+              return html;
+            }
+            function update(scroll){
+              var err=document.getElementById('ovu-err');
+              var irreg=document.getElementById('ovu-irreg');
+              irreg.style.display=(state.cycle<21||state.cycle>35)?'block':'none';
+              if(!lmpInput.value){document.getElementById('ovu-results').style.display='none';err.style.display='none';return;}
+              var parts=lmpInput.value.split('-');
+              var lmp=new Date(parseInt(parts[0],10),parseInt(parts[1],10)-1,parseInt(parts[2],10));
+              var today=today0();
+              if(ovuDiffDays(lmp,today)>0){
+                err.textContent='⚠️ التاريخ ده في المستقبل — اختاري أول يوم في آخر دورة فاتت فعلًا.';
+                err.style.display='block';
+                document.getElementById('ovu-results').style.display='none';
+                return;
+              }
+              err.style.display='none';
+              var info=ovuCurrentCycleInfo(lmp,state.cycle,state.period,today);
+              var c=info.cycle;
+              var phaseTxt={
+                period:'إنتِ في أيام الدورة دلوقتي — نافذة خصوبتك الجاية تبدأ '+fmt(c.fertileStart)+'.',
+                before:'لسه بدري على نافذة الخصوبة — هتبدأ '+fmt(c.fertileStart)+'، خليكي جاهزة 🌸',
+                fertile:'إنتِ دلوقتي جوه نافذة الخصوبة 💗 — دي أيام مناسبة جدًا للمحاولة.',
+                peak:'🔥 إنتِ في أيام الذروة دلوقتي — أعلى فرصة للحمل في الدورة دي، ما تضيعيهاش!',
+                ovu:'🌸 النهاردة يوم التبويض المتوقع — أعلى يوم في فرص الحمل!',
+                after:'نافذة خصوبة الدورة دي عدت — الدورة الجاية متوقعة '+fmt(c.nextPeriod)+'، ونافذة الخصوبة الجاية هتبدأ '+fmt(ovuAddDays(c.fertileStart,state.cycle))+'.'
+              }[info.phase];
+              document.getElementById('ovu-status').textContent='📍 النهاردة اليوم '+info.cycleDay+' من دورتك — '+phaseTxt;
+              document.getElementById('ovu-date').textContent=fmt(c.ovulation);
+              var dOvu=ovuDiffDays(c.ovulation,today);
+              document.getElementById('ovu-count').textContent=
+                dOvu===0?'🌸 النهاردة هو يوم التبويض!':
+                dOvu===1?'بكرة هو يوم التبويض 🌸':
+                dOvu>1?'بعد '+dOvu+' يوم':
+                dOvu===-1?'كان امبارح':
+                'كان من '+Math.abs(dOvu)+' يوم';
+              document.getElementById('ovu-fertile').textContent=fmtRange(c.fertileStart,c.fertileEnd);
+              document.getElementById('ovu-peak').textContent=fmtRange(c.peakStart,c.peakEnd);
+              document.getElementById('ovu-next-period').textContent=fmt(c.nextPeriod);
+              document.getElementById('ovu-test').textContent=fmt(c.testDate);
+              document.getElementById('ovu-edd').textContent=fmt(c.edd);
+              document.getElementById('ovu-cycle-day').textContent='اليوم '+info.cycleDay+' من '+state.cycle;
+              document.getElementById('ovu-phase').textContent={
+                period:'مرحلة الدورة الشهرية',before:'قبل نافذة الخصوبة',fertile:'جوه نافذة الخصوبة 💗',
+                peak:'أيام الذروة 🔥',ovu:'يوم التبويض 🌸',after:'بعد نافذة الخصوبة — مرحلة الانتظار'
+              }[info.phase];
+              var marks={};
+              for(var k=info.index-1;k<=info.index+3;k++){
+                var cc=ovuComputeCycle(ovuAddDays(lmp,k*state.cycle),state.cycle,state.period);
+                var d;
+                for(d=new Date(cc.lmp);d<=cc.periodEnd;d=ovuAddDays(d,1))marks[key(d)]='d-period';
+                for(d=new Date(cc.fertileStart);d<=cc.fertileEnd;d=ovuAddDays(d,1))if(!marks[key(d)])marks[key(d)]='d-fertile';
+                for(d=new Date(cc.peakStart);d<=cc.peakEnd;d=ovuAddDays(d,1))marks[key(d)]='d-peak';
+                marks[key(cc.ovulation)]='d-ovu';
+              }
+              var m1=new Date(today.getFullYear(),today.getMonth(),1);
+              var m2=new Date(today.getFullYear(),today.getMonth()+1,1);
+              document.getElementById('ovu-cal-wrap').innerHTML=
+                buildCalendar(m1.getFullYear(),m1.getMonth(),marks,today)+
+                buildCalendar(m2.getFullYear(),m2.getMonth(),marks,today);
+              var startK=(info.phase==='after')?info.index+1:info.index;
+              var rows='';
+              for(var i=0;i<3;i++){
+                var nc=ovuComputeCycle(ovuAddDays(lmp,(startK+i)*state.cycle),state.cycle,state.period);
+                rows+='<tr><td>'+fmtShort(nc.lmp)+'</td><td>'+fmtRange(nc.fertileStart,nc.fertileEnd)+'</td><td><b>'+fmtShort(nc.ovulation)+'</b></td></tr>';
+              }
+              document.getElementById('ovu-next-cycles').innerHTML=rows;
+              var kw=new URLSearchParams(location.search).get('kw')||new URLSearchParams(location.search).get('utm_content')||'';
+              var msg='أهلاً د. خالد 🌸 أنا استخدمت حاسبة التبويض على موقع IVF WorldCare.\n'
+                +'أول يوم في آخر دورة: '+fmt(lmp)+'\n'
+                +'طول دورتي: '+state.cycle+' يوم\n'
+                +'يوم التبويض المتوقع: '+fmt(c.ovulation)+'\n'
+                +'نافذة الخصوبة: '+fmtRange(c.fertileStart,c.fertileEnd)+'\n'
+                +'عاوزة أعرف خطة المتابعة المناسبة لحالتي.'
+                +(kw?'\nالمصدر: '+kw:'');
+              document.getElementById('ovu-wa-result').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+              document.getElementById('ovu-share').href='https://wa.me/?text='+encodeURIComponent('🌸 حاسبة التبويض من د. خالد الحنطور — اعرفي أيام خصوبتك ويوم تبويضك في ثوانٍ: '+PAGE_URL);
+              document.getElementById('ovu-results').style.display='block';
+              if(scroll)document.getElementById('ovu-results').scrollIntoView({behavior:'smooth',block:'start'});
+            }
+            document.getElementById('ovu-copy').onclick=function(){
+              var btn=this;
+              function done(){btn.textContent='✅ اتنسخ الرابط';setTimeout(function(){btn.textContent='🔗 انسخي الرابط';},2200);}
+              if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(PAGE_URL).then(done,done);}
+              else{var t=document.createElement('textarea');t.value=PAGE_URL;document.body.appendChild(t);t.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(t);done();}
+            };
+            if(location.hash==='#ovulation-calculator'){
+              setTimeout(function(){
+                var el=document.getElementById('ovulation-calculator');
+                if(el)el.scrollIntoView({block:'start'});
+              },250);
+            }
+            })();
+            </script>
             </section>
 
             <!-- Features Section -->
@@ -2769,14 +3175,17 @@
     </script>
 
 <a href="https://www.facebook.com/DrKaledAlhantour" target="_blank" rel="noopener" aria-label="صفحة د. خالد الحنطور على فيسبوك" style="position:fixed;bottom:92px;inset-inline-start:16px;z-index:9999;display:flex;align-items:center;gap:8px;background:#1877F2;color:#fff;font-family:Cairo,Tajawal,sans-serif;font-weight:700;font-size:14px;padding:10px 16px;border-radius:9999px;box-shadow:0 8px 24px rgba(24,119,242,.4);text-decoration:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.7l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg>تابعنا على فيسبوك</a><div style="background:#0F4C81;color:#fff;text-align:center;padding:14px 10px;font-family:Cairo,Tajawal,sans-serif;font-size:14px">تابع أحدث الفيديوهات والنصائح على <a href="https://www.facebook.com/DrKaledAlhantour" target="_blank" rel="noopener" style="color:#C9A96E;font-weight:800;text-decoration:underline">صفحة د. خالد الحنطور • Dr. Khaled Elhantor على فيسبوك</a></div>
+<div style="background:linear-gradient(135deg,#B02A58,#E14B7A);color:#fff;text-align:center;padding:14px 10px;font-family:Cairo,Tajawal,sans-serif;font-size:15px;font-weight:700">🌸 جديد: <a href="#ovulation-calculator" onclick="goOvulation();return false;" style="color:#fff;font-weight:900;text-decoration:underline">حاسبة التبويض المجانية</a> — اعرفي أيام خصوبتك ويوم تبويضك المتوقع في ثوانٍ، من غير تسجيل</div>
 <!-- nasl-wa-fix: real WhatsApp booking -->
 <style>
 #naslWaFloat{position:fixed;bottom:86px;left:14px;z-index:9999;display:flex;flex-direction:column;gap:10px}
 #naslWaFloat a{display:flex;align-items:center;gap:8px;padding:12px 16px;border-radius:999px;color:#fff;font-weight:800;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25);font-family:Cairo,Tajawal,sans-serif}
 #naslWaBtn{background:#25D366}#naslCallBtn{background:#0F4C81}
+#naslOvuBtn{background:linear-gradient(135deg,#C9A96E,#e3c98f);color:#0B3559}
 .nasl-req{border:2px solid #f59e0b!important}
 </style>
 <div id="naslWaFloat">
+<a id="naslOvuBtn" href="#ovulation-calculator" onclick="goOvulation();return false;">🌸 حاسبة التبويض</a>
 <a id="naslWaBtn" target="_blank" rel="noopener" href="https://wa.me/201010993093?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF%20%D9%81%D9%8A%20%D9%85%D8%B1%D9%83%D8%B2%20%D9%86%D8%B3%D9%84">💬 احجزي على واتساب</a>
 <a id="naslCallBtn" href="tel:+201010993093">📞 01010993093</a>
 </div>

@@ -1,0 +1,53 @@
+{
+ "id": "kh.movie.catalog",
+ "version": "1.0.0",
+ "name": "KH Movie",
+ "description": "ليست د. خالد الشخصية: أكشن وجريمة وإثارة، كوري وهندي، انتقام وعصابات — مبنية من مشاهداته على Stremio.",
+ "logo": "https://kaled2025.github.io/ivf-worldcare/kh-movie-addon/logo.svg",
+ "resources": [
+  "catalog"
+ ],
+ "types": [
+  "movie",
+  "series"
+ ],
+ "idPrefixes": [
+  "tt"
+ ],
+ "catalogs": [
+  {
+   "type": "movie",
+   "id": "kh-tonight",
+   "name": "KH Movie — الليلة"
+  },
+  {
+   "type": "movie",
+   "id": "kh-korean",
+   "name": "KH Movie — كوري وآسيوي"
+  },
+  {
+   "type": "movie",
+   "id": "kh-indian",
+   "name": "KH Movie — هندي"
+  },
+  {
+   "type": "movie",
+   "id": "kh-crime",
+   "name": "KH Movie — جريمة ودراما"
+  },
+  {
+   "type": "movie",
+   "id": "kh-action",
+   "name": "KH Movie — أكشن"
+  },
+  {
+   "type": "series",
+   "id": "kh-series",
+   "name": "KH Movie — مسلسلات"
+  }
+ ],
+ "behaviorHints": {
+  "configurable": false,
+  "configurationRequired": false
+ }
+}

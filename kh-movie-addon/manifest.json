@@ -1,9 +1,9 @@
 {
  "id": "kh.movie.catalog",
- "version": "1.0.0",
+ "version": "1.1.0",
  "name": "KH Movie",
  "description": "ليست د. خالد الشخصية: أكشن وجريمة وإثارة، كوري وهندي، انتقام وعصابات — مبنية من مشاهداته على Stremio.",
- "logo": "https://kaled2025.github.io/ivf-worldcare/kh-movie-addon/logo.svg",
+ "logo": "https://kaled2025.github.io/kh-movie-addon/logo.png",
  "resources": [
   "catalog"
  ],

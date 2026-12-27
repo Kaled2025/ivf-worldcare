@@ -3323,5 +3323,14 @@ setInterval(setup,1500);
 })();
 </script>
 <!-- /nasl-wa-fix -->
+
+<script>
+(function(){try{
+var sid=sessionStorage.getItem('kh_sid');if(!sid){sid=Math.random().toString(36).slice(2)+Date.now().toString(36);sessionStorage.setItem('kh_sid',sid);}
+var ref='';try{ref=document.referrer?new URL(document.referrer).hostname:'';}catch(e){}
+var utm=new URLSearchParams(location.search).get('utm_source')||'';
+fetch('https://uhmixugwpbvshylfoynu.supabase.co/rest/v1/site_visits',{method:'POST',headers:{'apikey':'sb_publishable_FJ0UuVXOx9sISq7anXx6Yw_TY37-1di','Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({page:location.pathname,referrer:ref,utm_source:utm,device:/Mobi|Android|iPhone/i.test(navigator.userAgent)?'mobile':'desktop',session_id:sid}),keepalive:true}).catch(function(){});
+}catch(e){}})();
+</script>
 </body>
 </html>

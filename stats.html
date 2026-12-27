@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>إحصائيات زيارات IVF WorldCare</title>
+<style>
+body{font-family:system-ui,'Segoe UI',Tahoma,sans-serif;background:#0b2239;color:#f5efe2;margin:0;padding:20px}
+h1{color:#c9a96e;font-size:22px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:16px 0}
+.card{background:#12314f;border:1px solid #c9a96e55;border-radius:12px;padding:16px;text-align:center}
+.card b{display:block;font-size:30px;color:#c9a96e}
+table{width:100%;border-collapse:collapse;margin:10px 0 24px;background:#12314f;border-radius:12px;overflow:hidden}
+td,th{padding:10px 14px;border-bottom:1px solid #ffffff18;text-align:right}
+th{color:#c9a96e}
+select{background:#12314f;color:#f5efe2;border:1px solid #c9a96e;border-radius:8px;padding:8px}
+</style>
+</head>
+<body>
+<h1>📊 زيارات موقع IVF WorldCare</h1>
+<label>الفترة:
+<select id="days"><option value="7">آخر 7 أيام</option><option value="30" selected>آخر 30 يوم</option><option value="90">آخر 90 يوم</option></select>
+</label>
+<div class="cards">
+<div class="card"><b id="total">…</b>زيارة</div>
+<div class="card"><b id="unique">…</b>زائرة فريدة (جلسة)</div>
+<div class="card"><b id="today">…</b>زيارة اليوم</div>
+</div>
+<h2>الصفحات الأكثر مشاهدة</h2>
+<table><thead><tr><th>الصفحة</th><th>الزيارات</th></tr></thead><tbody id="pages"></tbody></table>
+<h2>جايين منين</h2>
+<table><thead><tr><th>المصدر</th><th>الزيارات</th></tr></thead><tbody id="refs"></tbody></table>
+<h2>الزيارات باليوم</h2>
+<table><thead><tr><th>اليوم</th><th>الزيارات</th></tr></thead><tbody id="byday"></tbody></table>
+<script>
+var KEY='sb_publishable_FJ0UuVXOx9sISq7anXx6Yw_TY37-1di';
+function rows(id,arr,k){document.getElementById(id).innerHTML=(arr||[]).map(function(r){return '<tr><td>'+String(r[k]).replace(/</g,'&lt;')+'</td><td>'+r.visits+'</td></tr>';}).join('')||'<tr><td colspan="2">لسه مفيش بيانات</td></tr>';}
+function load(){
+ fetch('https://uhmixugwpbvshylfoynu.supabase.co/rest/v1/rpc/site_visit_stats',{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify({days:+document.getElementById('days').value})})
+ .then(function(r){return r.json();}).then(function(d){
+  document.getElementById('total').textContent=d.total;
+  document.getElementById('unique').textContent=d.unique_sessions;
+  document.getElementById('today').textContent=d.today;
+  rows('pages',d.by_page,'page');rows('refs',d.by_referrer,'referrer');rows('byday',d.by_day,'day');
+ }).catch(function(){document.getElementById('total').textContent='خطأ';});
+}
+document.getElementById('days').addEventListener('change',load);load();
+</script>
+</body>
+</html>
